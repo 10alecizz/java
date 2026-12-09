@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panadería El Estrecho</title>
+  <meta name="description" content="Panadería artesanal en Algeciras">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    // Aplica el tema antes de pintar para evitar parpadeo
+    (function () {
+      var t = localStorage.getItem("theme") ||
+        (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#inicio">El Estrecho</a>
+    <nav aria-label="Principal">
+      <a href="#productos" data-i18n="nav_products">Productos</a>
+      <a href="#historia" data-i18n="nav_story">Historia</a>
+      <a href="#contacto" data-i18n="nav_contact">Contacto</a>
+    </nav>
+    <div class="controls">
+      <label class="visually-hidden" for="lang" data-i18n="lang_label">Idioma</label>
+      <select id="lang">
+        <option value="es">Español</option>
+        <option value="en">English</option>
+      </select>
+      <button id="theme-toggle" type="button" aria-label="Cambiar tema"></button>
+    </div>
+  </header>
+
+  <main>
+    <section id="inicio" class="hero">
+      <h1 data-i18n="hero_title">Pan de masa madre, horneado cada madrugada</h1>
+      <p data-i18n="hero_text">Harina local, 24 horas de fermentación y nada de prisas. Desde 1987 en Algeciras.</p>
+      <p class="hours"><span data-i18n="open_label">Abierto hoy:</span> <strong id="today-hours"></strong></p>
+    </section>
+
+    <section id="productos">
+      <h2 data-i18n="products_title">Lo que sale del horno</h2>
+      <div class="filters" id="filters" role="group"></div>
+      <ul class="grid" id="product-list"></ul>
+    </section>
+
+    <section id="historia" class="story">
+      <h2 data-i18n="story_title">Nuestra historia</h2>
+      <p data-i18n="story_text">Empezamos con un horno de leña y un solo pan. Hoy seguimos amasando a mano, con la misma masa madre que mantiene viva tres generaciones de la familia.</p>
+    </section>
+
+    <section id="contacto">
+      <h2 data-i18n="contact_title">Haz tu encargo</h2>
+      <form id="order-form" novalidate>
+        <label for="name" data-i18n="f_name">Nombre</label>
+        <input id="name" name="name" required minlength="2" autocomplete="name">
+        <label for="email" data-i18n="f_email">Correo</label>
+        <input id="email" name="email" type="email" required autocomplete="email">
+        <label for="msg" data-i18n="f_msg">¿Qué te apetece?</label>
+        <textarea id="msg" name="msg" rows="4" required></textarea>
+        <button type="submit" data-i18n="f_send">Enviar encargo</button>
+        <p id="form-status" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>© <span id="year"></span> Panadería El Estrecho · Algeciras</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
